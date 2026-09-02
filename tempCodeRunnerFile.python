@@ -1,0 +1,51 @@
+from abc import ABC, abstractmethod
+
+# 1. ABSTRACTION: This is our blueprint. You cannot create a generic 'Student'.
+class Student(ABC):
+    def __init__(self, name, roll_no):
+        # 2. ENCAPSULATION: The double underscores (__) hide these variables.
+        # They are locked safely inside the class so they cannot be accidentally changed.
+        self.__name = name
+        self.__roll_no = roll_no
+
+    # These "getter" functions allow us to safely read the hidden variables
+    def get_name(self):
+        return self.__name
+
+    def get_roll_no(self):
+        return self.__roll_no
+
+    # @abstractmethod forces any child class to create its own display_info() function
+    @abstractmethod
+    def display_info(self):
+        pass
+
+# 3. INHERITANCE: SchoolStudent gets all the basic features of Student
+class SchoolStudent(Student):
+    def __init__(self, name, roll_no, school_class):
+        # super() calls the parent (Student) to handle the name and roll number for us
+        super().__init__(name, roll_no)
+        self.school_class = school_class
+
+    # 4. POLYMORPHISM: This child class does display_info() its own specific way
+    def display_info(self):
+        print(f"School Student -> Name: {self.get_name()}, Class: {self.school_class}")
+
+# 3. INHERITANCE: CollegeStudent also gets the features of Student
+class CollegeStudent(Student):
+    def __init__(self, name, roll_no, major):
+        super().__init__(name, roll_no)
+        self.major = major
+
+    # 4. POLYMORPHISM: This child class does display_info() a slightly different way
+    def display_info(self):
+        print(f"College Student -> Name: {self.get_name()}, Major: {self.major}")
+
+# --- MAIN PROGRAM ---
+# We create our specific student objects here
+student1 = SchoolStudent("Aarav", 10, "10th Grade")
+student2 = CollegeStudent("Rohan", 505, "Information Technology")
+
+# Now we can call the display_info() method on each object
+student1.display_info()
+student2.display_info()
